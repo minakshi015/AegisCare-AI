@@ -1,0 +1,418 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap');
+
+:root {
+    /* Aegis Dark Palette */
+    --bg-primary: #121212;
+    --bg-secondary: #0a0a0a;
+    /* Darker for better contrast */
+    --bg-glass: rgba(18, 18, 18, 0.85);
+    /* More opaque for readability */
+
+    --text-primary: #EEF2F6;
+    /* Slightly brighter white-blue */
+    --text-secondary: #94A3B8;
+
+    --accent-primary: #8A2BE2;
+    --accent-hover: #9D4EDD;
+    --accent-glow: rgba(138, 43, 226, 0.4);
+
+    /* Brand Gradient */
+    --brand-gradient: linear-gradient(135deg, #00C6FF 0%, #0072FF 100%);
+    /* Electric Blue to Deep Blue? User asked for Purple/Violet/Neon Blue */
+    --brand-text-gradient: linear-gradient(to right, #ffffff 30%, #8A2BE2 100%);
+
+
+    /* Agent Colors */
+    --agent-wellness: #FFD700;
+    --agent-medical: #40E0D0;
+    --agent-crisis: #FF6B6B;
+    --agent-system: #708090;
+
+    --border-radius-lg: 24px;
+    --border-radius-md: 16px;
+    --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --shadow-message: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Container */
+.glass-panel {
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+/* Premium Chat Layout */
+.chat-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    /* Improved width and height utilization */
+}
+
+/* Input Area - Static to prevent overlap */
+.floating-input-container {
+    position: relative;
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto 30px auto;
+    /* Center horizontally and add bottom spacing */
+    z-index: 100;
+    flex-shrink: 0;
+    /* Prevent shrinking */
+}
+
+.input-pill-wr.aegis-input,
+.aegis-input {
+    background: rgba(30, 30, 30, 0.6) !important;
+    /* Dark background forced */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-primary) !important;
+    padding: 16px;
+    /* Little bit big in height */
+    border-radius: var(--border-radius-md);
+    width: 100%;
+    box-sizing: border-box;
+    /* Fix alignment issues */
+    transition: all 0.3s ease;
+}
+
+/* Autofill Fix for Dark Theme */
+.aegis-input:-webkit-autofill,
+.aegis-input:-webkit-autofill:hover,
+.aegis-input:-webkit-autofill:focus,
+.aegis-input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px #1a1a2e inset !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.input-pill-wrapper {
+    background: rgba(30, 30, 30, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50px;
+    padding: 8px 8px 8px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.input-pill-wrapper:focus-within {
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--accent-primary);
+    transform: translateY(-2px);
+}
+
+.chat-input {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1rem;
+    width: 100%;
+    padding: 12px 0;
+    outline: none;
+}
+
+.chat-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.send-btn-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--accent-primary), #6A0DAD);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px var(--accent-glow);
+    flex-shrink: 0;
+}
+
+.aegis-input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 2px var(--accent-glow), 0 0 15px var(--accent-glow);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.send-btn-circle:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+/* Lavender Submit Button */
+.aegis-btn-submit {
+    background: #E6E6FA !important;
+    /* Lavender */
+    color: #4B0082 !important;
+    /* Indigo text for contrast */
+    font-weight: 600;
+    padding: 12px 32px;
+    border-radius: var(--border-radius-md);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(230, 230, 250, 0.4);
+    width: auto;
+    /* Smaller width */
+    min-width: 150px;
+    height: 48px;
+    /* Little bit in height */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.aegis-btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(230, 230, 250, 0.6);
+    background: #D8BFD8 !important;
+    /* Thistle on hover */
+}
+
+/* Messages */
+.message-bubble {
+    padding: 18px 24px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 800px;
+    /* Wider bubbles */
+    position: relative;
+    box-shadow: var(--shadow-message);
+    transition: transform 0.2s ease;
+}
+
+.message-bubble a {
+    color: var(--accent-primary);
+    text-decoration: underline;
+}
+
+.msg-assistant {
+    background: rgba(40, 40, 40, 0.8);
+    color: var(--text-primary);
+    border-radius: 24px 24px 24px 4px;
+    /* Round all except bottom-left */
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.msg-user {
+    background: var(--accent-primary);
+    /* Solid accent color */
+    color: white;
+    border-radius: 24px 24px 4px 24px;
+    /* Round all except bottom-right */
+    background: linear-gradient(135deg, var(--accent-primary), #7020C0);
+}
+
+/* Animations & Avatars */
+.avatar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.agent-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.speaking {
+    animation: breathe 3s infinite ease-in-out;
+}
+
+@keyframes breathe {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+    }
+
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Agent Indicators in Input */
+.agent-indicators {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-left: 12px;
+    pointer-events: auto;
+    flex-wrap: wrap;
+    /* Allow wrap if screen is tiny */
+    flex-shrink: 0;
+}
+
+.agent-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    opacity: 0.4;
+    filter: grayscale(0.8);
+    transition: all 0.3s ease;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+    /* Prevent squishing */
+}
+
+.agent-dot.active {
+    opacity: 1;
+    filter: grayscale(0);
+    transform: scale(1.15) translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .chat-wrapper {
+        margin: 0;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    .message-bubble {
+        padding: 14px 16px;
+        font-size: 0.95rem;
+    }
+
+    .floating-input-container {
+        width: 95%;
+        margin-bottom: 20px;
+    }
+
+    .input-pill-wrapper {
+        padding: 6px 6px 6px 16px;
+    }
+
+    .send-btn-circle {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Mobile Sidebar Styling */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 9998;
+    opacity: 0;
+    animation: fadeIn 0.3s forwards;
+}
+
+.sidebar-drawer {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    /* Hidden by default */
+    width: 280px;
+    height: 100vh;
+    background: #0b0f1a;
+    /* Dark theme background */
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-drawer.open {
+    right: 0;
+}
+
+.sidebar-item {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    padding: 16px;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-item:hover {
+    background: rgba(138, 43, 226, 0.1);
+    color: var(--accent-primary);
+    transform: translateX(5px);
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 16px 0;
+}
+
+/* Hide desktop nav on mobile */
+@media (max-width: 1024px) {
+    .desktop-nav {
+        display: none !important;
+    }
+
+    .desktop-dropdown {
+        display: none !important;
+    }
+}

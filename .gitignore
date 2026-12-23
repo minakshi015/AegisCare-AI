@@ -1,0 +1,33 @@
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.pyre/
+
+# Editor
+.vscode/
+.idea/
+
+# Node
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+test_output.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reference documents and datasets
+data/
