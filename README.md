@@ -1,275 +1,249 @@
-# AegisCare AI — Multi-Agent Mental Healthcare Assistant
+# 🧠 AegisCare AI — Multi-Agent Mental Healthcare Assistant
 
-An AI-powered mental healthcare guidance platform that uses a multi-agent architecture and Retrieval-Augmented Generation (RAG) to provide context-aware wellness support and educational guidance.
-
-AegisCare AI routes user queries to specialized agents based on their context, retrieves relevant information from reference documents, and generates responses using Google Gemini.
-
-> **Disclaimer:** AegisCare AI is designed for mental health guidance and educational support. It does not provide medical diagnoses or replace professional mental healthcare.
+An AI-powered mental healthcare guidance platform that combines **Multi-Agent Architecture, Retrieval-Augmented Generation (RAG), and Google Gemini** to provide context-aware support across different user scenarios.
 
 ---
 
-## 1. Overview
+## 🌟 Overview
 
-Traditional mental healthcare information platforms often provide generic responses without considering the user's specific concerns.
+Traditional chatbot workflows may provide generic responses without sufficient context for different mental healthcare needs.
 
-AegisCare AI addresses this limitation through an intelligent multi-agent system. An Orchestrator analyzes incoming queries and directs them to one of three specialized agents. RAG retrieves relevant information from reference documents, helping the language model generate more context-aware responses.
+**AegisCare AI** addresses this by using three specialized AI agents coordinated through a central Orchestrator. It retrieves relevant information from reference documents and uses that context to generate more relevant responses.
 
-### Key Features
+> **Project Goal:** Provide accessible, context-aware mental healthcare guidance through an intelligent multi-agent system.
 
-- **Multi-Agent Architecture:** Three specialized agents handle different mental healthcare scenarios.
-- **Intelligent Query Routing:** An Orchestrator classifies queries and selects the appropriate agent.
-- **Retrieval-Augmented Generation:** Retrieves relevant information from reference documents to support responses.
-- **Context-Aware Responses:** Integrates retrieved information with Google Gemini.
-- **Backend API Integration:** FastAPI REST APIs connect the application's components.
-- **Interactive Interface:** React-based frontend for user interaction.
+*Disclaimer: AegisCare AI is designed for informational guidance and emotional support. It does not provide medical diagnoses or replace professional mental healthcare.*
 
 ---
 
-## 2. System Architecture
+## ✨ Key Features
 
-The system follows a multi-agent workflow in which the Orchestrator manages query classification and agent selection.
+- **Multi-Agent System:** Three specialized agents handle different mental healthcare scenarios.
+- **Intelligent Orchestration:** Routes user queries to the appropriate specialized agent.
+- **RAG-Based Retrieval:** Retrieves relevant information from four categories of reference documents.
+- **Context-Aware Generation:** Supplies retrieved information to Gemini for grounded responses.
+- **REST API Integration:** Connects frontend and backend services through FastAPI.
+- **Error Handling:** Handles API failures and rate-limit constraints.
+- **Response Optimization:** Improves request processing through optimized routing and retrieval workflows.
+
+---
+
+## 🏗️ System Architecture
+
+AegisCare AI follows an orchestrated multi-agent architecture in which the Orchestrator manages query classification and agent selection.
 
 ```mermaid
 flowchart TD
-    A([User]) --> B[React Frontend]
-    B --> C[FastAPI Backend]
-    C --> D[Orchestrator]
-    D --> E{Query Classification}
+    A([User Query]) --> B[Orchestrator]
+    B --> C{Query Classification}
 
-    E --> F[Wellness Guidance Agent]
-    E --> G[Symptom Guidance Agent]
-    E --> H[Risk Behavior Agent]
+    C --> D[Wellness Guidance Agent]
+    C --> E[Symptom Guidance Agent]
+    C --> F[Risk Behavior Agent]
 
-    F --> I[RAG Retrieval]
-    G --> I
-    H --> I
+    D --> G[RAG Retrieval]
+    E --> G
+    F --> G
 
-    I --> J[Relevant Reference Context]
-    J --> K[Google Gemini]
-    K --> L[Context-Aware Response]
-    L --> B
+    G --> H[Relevant Reference Context]
+    H --> I[Google Gemini LLM]
+    I --> J[Context-Aware Response]
+    J --> K([User])
 
-    style D fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    style I fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style K fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    style B fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style G fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style I fill:#f3e8ff,stroke:#9333ea,color:#581c87
 ```
 
-### Architecture Components
+---
 
-| Component | Responsibility |
+## 🤖 Specialized AI Agents
+
+The platform uses three specialized agents, each designed for a different category of user queries.
+
+| Agent | Functionality |
 |---|---|
-| React Frontend | Provides the user interface and displays responses. |
-| FastAPI Backend | Handles API requests and backend processing. |
-| Orchestrator | Classifies queries and routes them to specialized agents. |
-| Specialized Agents | Handle wellness, symptom-related and risk-behavior queries. |
-| RAG Pipeline | Retrieves relevant information from reference documents. |
-| Google Gemini | Generates responses using the available context. |
+| **Wellness Guidance Agent** | Provides general emotional support and wellness guidance. |
+| **Symptom Guidance Agent** | Handles mental-health symptom-related queries and provides informational guidance. |
+| **Risk Behavior Agent** | Handles risk-related queries and provides appropriate safety-oriented guidance. |
+
+### Orchestrator
+
+The Orchestrator acts as the central decision-making component.
+
+- Analyzes incoming user queries.
+- Identifies the relevant query category.
+- Selects the appropriate specialized agent.
+- Coordinates the response-generation workflow.
 
 ---
 
-## 3. Specialized AI Agents
+## 🔍 Retrieval-Augmented Generation (RAG)
 
-AegisCare AI uses three specialized agents to handle different categories of user queries.
+RAG enables AegisCare AI to retrieve relevant information from reference documents before generating responses.
 
-| Agent | Purpose |
-|---|---|
-| Wellness Guidance Agent | Provides general wellness information, emotional support and healthy coping guidance. |
-| Symptom Guidance Agent | Provides educational information about user-reported symptoms and related concerns. |
-| Risk Behavior Agent | Handles queries involving potentially concerning or risky behavior and provides appropriate supportive guidance. |
-
-### Agent Execution Workflow
+### RAG Processing Pipeline
 
 ```mermaid
 flowchart TD
-    A([Incoming Query]) --> B[Orchestrator]
-    B --> C[Analyze Query]
-    C --> D{Select Agent}
+    A[Four Categories of Reference Documents]
+    --> B[Document Processing]
+    --> C[Text Chunking]
+    --> D[Embedding Generation]
+    --> E[(Vector Database)]
 
-    D --> E[Wellness Agent]
-    D --> F[Symptom Agent]
-    D --> G[Risk Behavior Agent]
-
-    E --> H[Generate Guidance]
-    F --> H
-    G --> H
-
-    H --> I([Return Response])
-```
-
-The Orchestrator acts as the central decision-making component. It determines which specialized agent should process the query rather than sending every query through all three agents.
-
----
-
-## 4. Retrieval-Augmented Generation (RAG)
-
-RAG improves response relevance by retrieving information from reference documents before generating a response.
-
-Instead of depending entirely on the language model's internal knowledge, the system uses retrieved reference context to support its response generation.
-
-### RAG Pipeline
-
-```mermaid
-flowchart TD
-    A[Reference Documents] --> B[Document Processing]
-    B --> C[Text Chunking]
-    C --> D[Embedding Generation]
-    D --> E[(Vector Database)]
-
-    F([User Query]) --> G[Query Embedding]
+    F[User Query] --> G[Query Embedding]
     G --> H[Similarity Search]
     E --> H
 
-    H --> I[Relevant Information]
-    I --> J[Context Preparation]
+    H --> I[Relevant Document Chunks]
+    I --> J[Context + User Query]
     J --> K[Google Gemini]
-    K --> L([Generated Response])
+    K --> L[Generated Response]
 ```
 
-### RAG Processing Steps
+### How It Works
 
-1. **Document Processing:** Reference documents are prepared for retrieval.
-2. **Text Chunking:** Documents are divided into smaller text segments.
-3. **Embedding Generation:** Text segments are converted into numerical vector representations.
-4. **Vector Storage:** Generated embeddings are stored for retrieval.
-5. **Query Processing:** The user's query is converted into an embedding.
-6. **Similarity Search:** Relevant information is retrieved from the stored reference data.
-7. **Context Integration:** Retrieved information is supplied to the language model.
-8. **Response Generation:** Gemini generates a response using the available context.
+1. **Document Processing:** Reference documents are collected and organized into four categories.
+2. **Chunking:** Documents are divided into smaller text segments.
+3. **Embedding Generation:** Each text segment is converted into a numerical vector representation.
+4. **Vector Storage:** Embeddings and associated document information are stored in the vector database.
+5. **Similarity Search:** The user's query is converted into an embedding to retrieve semantically relevant chunks.
+6. **Contextual Generation:** Retrieved information is passed to Gemini to generate a context-aware response.
 
 ---
 
-## 5. End-to-End Application Workflow
+## 🛠️ Technology Stack
+
+| Technology | Application |
+|---|---|
+| Python | Backend development and application logic |
+| FastAPI | Backend REST API development |
+| Google Gemini | LLM-based response generation |
+| RAG | Contextual information retrieval |
+| ChromaDB | Vector storage and similarity search |
+| React + Vite | Frontend development |
+| REST APIs | Frontend-backend communication |
+
+---
+
+## 🔄 Application Workflow
 
 ```mermaid
 sequenceDiagram
     actor User
-    participant UI as React Frontend
     participant API as FastAPI Backend
     participant O as Orchestrator
     participant A as Specialized Agent
-    participant R as RAG Pipeline
-    participant LLM as Google Gemini
+    participant R as RAG / Vector Store
+    participant G as Gemini LLM
 
-    User->>UI: Submit query
-    UI->>API: Send API request
-    API->>O: Process query
+    User->>API: Submit query
+    API->>O: Forward query
     O->>O: Classify query
     O->>A: Route to selected agent
-    A->>R: Request relevant context
-    R-->>A: Return retrieved information
-    A->>LLM: Generate contextual response
-    LLM-->>A: Return generated response
+    A->>R: Retrieve relevant context
+    R-->>A: Return relevant information
+    A->>G: Submit query and context
+    G-->>A: Generate response
     A-->>API: Return agent response
-    API-->>UI: API response
-    UI-->>User: Display guidance
+    API-->>User: Display response
 ```
 
 ---
 
-## 6. Technology Stack
-
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| Backend Framework | FastAPI |
-| Frontend | React, Vite |
-| Large Language Model | Google Gemini |
-| AI Architecture | Multi-Agent System |
-| Retrieval Technique | Retrieval-Augmented Generation (RAG) |
-| Vector Database | ChromaDB |
-| API Communication | REST APIs |
-
----
-
-## 7. Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
-Make sure the following are installed:
-
 - Python 3.10+
 - Node.js and npm
-- Git
-- Docker (if running the containerized application)
 - Google Gemini API key
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/minakshi015/aegis-backend.git
+git clone <your-repository-url>
+cd <repository-name>
 ```
 
-> If the frontend is maintained in a separate repository, clone that repository as well.
+### 2. Backend Setup
 
-### 2. Configure Environment Variables
+```bash
+cd aegis-backend
 
-Create a `.env` file in the backend directory and add:
-
-```env
-GEMINI_API_KEY=your_gemini_api_key
+python -m venv venv
 ```
 
-Replace the placeholder with your own API key. Do not commit API keys or other secrets to GitHub.
+Activate the virtual environment.
 
-### 3. Install Backend Dependencies
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+**Linux/macOS:**
+```bash
+source venv/bin/activate
+```
+
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Start the Backend
+### 3. Configure Environment Variables
 
-Use the actual FastAPI application entry point configured in your repository. For example:
+Create a `.env` file and configure the required credentials:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Add any additional database credentials required by your implementation. Never commit secrets to GitHub.
+
+### 4. Start the Backend
 
 ```bash
 uvicorn main:app --reload
 ```
 
+Access the FastAPI documentation:
+
+`http://localhost:8000/docs`
+
 ### 5. Start the Frontend
 
-Navigate to the frontend directory and execute:
+Open another terminal:
 
 ```bash
+cd aegis-frontend
 npm install
 npm run dev
 ```
 
-### 6. Access the Application
-
-Open the local frontend URL displayed in your terminal.
-
-> **Note:** The commands above are standard examples. Update repository URLs, directory names, environment variables and the FastAPI entry point to match your actual project configuration.
+Open the local URL displayed in your terminal.
 
 ---
 
-## 8. Future Scope
+## 🔮 Future Scope
 
-1. **Improved Agent Intelligence:** Enhance query classification and routing for more accurate agent selection.
-2. **Expanded Knowledge Base:** Integrate additional verified mental healthcare reference resources.
-3. **Multilingual Support:** Enable users to interact with the system in multiple languages.
-4. **Conversation Context:** Improve continuity by maintaining relevant conversation history.
-5. **Enhanced Risk Handling:** Strengthen safety-oriented responses and escalation guidance for concerning situations.
-6. **Performance Optimization:** Improve retrieval efficiency, API response time and overall system scalability.
-
----
-
-## 9. Project Outcome
-
-AegisCare AI demonstrates how multi-agent architecture and Retrieval-Augmented Generation can be combined to build an intelligent mental healthcare guidance application.
-
-By separating responsibilities across specialized agents, introducing an Orchestrator for query routing, and retrieving relevant reference information before response generation, the platform aims to provide more structured and context-aware user support.
+- Introduce multilingual mental healthcare guidance.
+- Enhance conversational memory and context retention.
+- Expand specialized agents for additional user scenarios.
+- Improve document retrieval and relevance ranking.
+- Introduce response monitoring and evaluation.
+- Strengthen privacy and secure data management.
 
 ---
 
-## 10. Author
+## 🎯 Project Outcome
 
-**Minakshi Ghodella**
+AegisCare AI demonstrates the integration of **multi-agent orchestration, LLM-based response generation, and RAG** to create a structured mental healthcare guidance platform.
 
-Artificial Intelligence & Data Science
-
-- GitHub: [github.com/minakshi015](https://github.com/minakshi015)
-- LinkedIn: [linkedin.com/in/minakshighodella](https://www.linkedin.com/in/minakshighodella)
+The architecture separates responsibilities across specialized agents while using relevant reference information to support context-aware responses.
 
 ---
 
-*Built as an academic project exploring multi-agent AI systems, Retrieval-Augmented Generation and intelligent application development.*
+**Built with Python, FastAPI, Google Gemini, RAG, and React.**
